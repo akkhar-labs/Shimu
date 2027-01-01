@@ -26,18 +26,24 @@
 
 ### প্রয়োজনীয় সরঞ্জাম
 
+- Git
 - GCC (বা যেকোনো C99-সামঞ্জস্যপূর্ণ কম্পাইলার)
 - Make
+
+উবুন্টু, ডেবিয়ান বা WSL-এ: `sudo apt install git build-essential`
 
 ### বিল্ড
 
 ```bash
+git clone https://github.com/Akkhar-Labs/Shimu.git
+cd Shimu
 make
 ```
 
 বা নিজে কম্পাইল করুন:
 
 ```bash
+mkdir -p bin
 gcc -Iinclude src/main.c src/cpu.c src/memory.c src/alu.c src/io.c src/utils/formatting.c -o bin/shimu
 ```
 
@@ -57,7 +63,9 @@ gcc -Iinclude src/main.c src/cpu.c src/memory.c src/alu.c src/io.c src/utils/for
 ./bin/shimu examples/গণিত.ব
 ```
 
-শিমু বাইনারি ফাইলটি ঠিকানা ০ থেকে ভার্চুয়াল মেমোরিতে লোড করে, তারপর ফেচ-ডিকোড-এক্সিকিউট লুপ চালায় — যতক্ষণ না `থামো` (HALT) নির্দেশ আসে বা মেমোরির সীমা অতিক্রম করে।
+শিমু বাইনারি ফাইলটি ঠিকানা ০ থেকে ভার্চুয়াল মেমোরিতে লোড করে, তারপর ফেচ-ডিকোড-এক্সিকিউট লুপ চালায় — যতক্ষণ না `থামো` (HALT) নির্দেশ আসে বা প্রোগ্রাম `থামো` ছাড়াই শেষ হয়ে যায় (তখন একটি এরর দেখায়)। ফলাফল `.ব` ফাইলের পাশে `সিমুলেটর_ফলাফল.txt` নামে জমা হয়।
+
+নিজের `.ব` ফাইল বানাতে [Boyon](https://github.com/Akkhar-Labs/Boyon) অ্যাসেম্বলার, অথবা এক কমান্ডে সবকিছু করতে [Nirdeshika SDK](https://github.com/Akkhar-Labs/nirdeshika-sdk) ব্যবহার করুন।
 
 ---
 

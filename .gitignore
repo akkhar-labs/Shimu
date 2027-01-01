@@ -1,4 +1,5 @@
-bin/
+bin/*
+!bin/.gitkeep
 build/
 *.exe
 *.o

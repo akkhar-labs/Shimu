@@ -26,18 +26,24 @@ All output appears in Bengali, using the native **Akkhar-Hex** numeral system.
 
 ### Prerequisites
 
+- Git
 - GCC (or any C99-compatible compiler)
 - Make
+
+On Ubuntu, Debian or WSL: `sudo apt install git build-essential`
 
 ### Build
 
 ```bash
+git clone https://github.com/Akkhar-Labs/Shimu.git
+cd Shimu
 make
 ```
 
 Or manually:
 
 ```bash
+mkdir -p bin
 gcc -Iinclude src/main.c src/cpu.c src/memory.c src/alu.c src/io.c src/utils/formatting.c -o bin/shimu
 ```
 
@@ -57,7 +63,9 @@ Example:
 ./bin/shimu examples/গণিত.ব
 ```
 
-Shimu loads the binary file into virtual memory starting at address 0, then runs the fetch-decode-execute loop until a `HALT` instruction is encountered or memory bounds are exceeded.
+Shimu loads the binary file into virtual memory starting at address 0, then runs the fetch-decode-execute loop until a `HALT` instruction is encountered or the program ends without one, which is reported as an error. The result is saved as `সিমুলেটর_ফলাফল.txt` next to the `.ব` file.
+
+To make your own `.ব` files, use the [Boyon](https://github.com/Akkhar-Labs/Boyon) assembler, or run everything with one command using the [Nirdeshika SDK](https://github.com/Akkhar-Labs/nirdeshika-sdk).
 
 ---
 

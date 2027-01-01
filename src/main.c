@@ -64,14 +64,25 @@ int main(int argc, char *argv[]) {
     printf("সিস্টেম: এক্সিকিউশন শুরু হচ্ছে... ফলাফল '%s' ফাইলে দেখুন।\n", output_path);
     
     // ৭. সিমুলেশন লুপ (Fetch-Decode-Execute Cycle)
+    int ran_off_end = 0;
     while (!cpu.is_halted) {
-        // মেমোরি মডিউল এখন ইন্টারনালভাবে হ্যান্ডেল হবে
-        step_cpu(&cpu, log_file);
-        
-        if (cpu.pc >= MEMORY_SIZE) {
-            fprintf(log_file, "\nভুল: মেমোরি আউট-অফ-বাউন্ড এরর!\n");
+        // প্রোগ্রামের শেষ পেরিয়ে গেলে থামা, নইলে সিমুলেটর অনন্তকাল চলতে থাকবে
+        if (cpu.pc >= bytes_read) {
+            ran_off_end = 1;
             break;
         }
+
+        // মেমোরি মডিউল এখন ইন্টারনালভাবে হ্যান্ডেল হবে
+        step_cpu(&cpu, log_file);
+    }
+
+    if (ran_off_end) {
+        const char *message = "ভুল: 'থামো' নির্দেশ পাওয়ার আগেই প্রোগ্রাম শেষ হয়ে গেছে!";
+        fprintf(log_file, "\n%s\n", message);
+        dump_cpu_state(&cpu, log_file);
+        fclose(log_file);
+        printf("%s\n", message);
+        return 1;
     }
 
     // ৮. চূড়ান্ত অবস্থা লগে দেখানো

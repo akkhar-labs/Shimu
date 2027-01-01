@@ -42,8 +42,8 @@ The main loop in `main.c` calls `step_cpu()` repeatedly until `cpu.is_halted` is
 ```c
 while (!cpu.is_halted) {
     step_cpu(&cpu, log_file);
-    if (cpu.pc >= MEMORY_SIZE) {
-        // out-of-bounds error
+    if (cpu.pc >= bytes_read) {
+        // program ended without HALT
         break;
     }
 }
@@ -220,7 +220,7 @@ Shimu uses a **stream-based output model**. All output is written to a `FILE*` s
 
 - `step_cpu()` accepts a `FILE *output_stream` parameter
 - The `OUT` opcode writes to this stream using `fprintf`
-- Error messages (unknown opcode, division by zero, out-of-bounds) are also written to this stream
+- Error messages (unknown opcode, division by zero, missing HALT) are also written to this stream
 - The final register dump is written to the same stream
 
 ### Output File

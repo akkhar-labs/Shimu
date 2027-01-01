@@ -115,7 +115,7 @@ The report contains these sections:
 | `ভুল: আউটপুট লগ ফাইল তৈরি করা যায়নি।` | Cannot create `সিমুলেটর_ফলাফল.txt` (permissions or disk space) |
 | `ভুল: শূন্য দিয়ে ভাগ করার চেষ্টা (Division by Zero)!` | A `DIV` instruction was executed with operand 0; execution halts |
 | `ভুল: অজানা ওকোড {hex}` | An opcode value that is not in the 0x0–0xF range was encountered; execution halts |
-| `ভুল: মেমোরি আউট-অফ-বাউন্ড এরর!` | Program counter exceeded 64KB; execution stops |
+| `ভুল: 'থামো' নির্দেশ পাওয়ার আগেই প্রোগ্রাম শেষ হয়ে গেছে!` | The program ended without a `থামো` (HALT); execution stops with exit code 1 |
 
 ---
 
@@ -234,5 +234,6 @@ make
 Or compile manually:
 
 ```bash
+mkdir -p bin
 gcc -Iinclude src/main.c src/cpu.c src/memory.c src/alu.c src/io.c src/utils/formatting.c -o bin/shimu
 ```
