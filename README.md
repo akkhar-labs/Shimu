@@ -2,6 +2,8 @@
 
 # Shimu — A Virtual CPU for the Nirdeshika-16 Architecture
 
+> **Status: Stable.** Shimu v1.0 is complete, so updates are rare by design. Bugs still get fixed. Next in the project: Nirdeshika-16-EE (Extended Edition).
+
 **Shimu** is a reference simulator (virtual CPU) for the **Nirdeshika-16** instruction set. It loads raw binary `.ব` files — produced by the Boyon assembler — directly into memory and executes them like a real processor.
 
 All output appears in Bengali, using the native **Akkhar-Hex** numeral system.
